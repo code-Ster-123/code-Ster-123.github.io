@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utkarsh Ujwal — Portfolio</title>
+<meta name="claude:search" content="A personal portfolio for a Gen AI and LLM agent engineer, laid out like a paper engineering notebook. It has a live diagram of a real-time voice agent pipeline, experience cards, skill tiles, publications and contact links. Styled in soft neo-brutalism: cream paper, monospace type, pastel tiles and hard offset shadows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident engineer's notebook, friendly, precise
+   IDEA: a printed system-design workbook, cards pinned to paper
+   PICTURE: the voice agent pipeline, packets flowing through it
+   COLOUR and TYPE: cream paper, ink, sage/lavender/peach tiles, rust accent; JetBrains Mono
+   LAYOUT: hero with pipeline, then experience, skills, research, education, contact */
+:root{color-scheme:light dark;
+--paper:light-dark(#f4ebe0,#1b1915);--card:light-dark(#f9f2e8,#25221d);--line:light-dark(#ddd3c5,#3a352e);
+--ink:light-dark(#1d1b18,#f1e8db);--muted:light-dark(#6f6961,#a69d91);--drop:light-dark(#1d1b18,#000);
+--green:light-dark(#cfe3b2,#2f4a26);--violet:light-dark(#e7ddf5,#3a3150);--peach:light-dark(#fcdcbd,#4f3422);--mint:light-dark(#dff0de,#244033);
+--rust:#d0683a;--pop:2px 3px 0 var(--drop)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-x:clip;
+background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-block:12px}
+nav b{margin-right:auto;font-weight:800}
+nav a{text-decoration:none;font-size:14px;padding:4px 2px}nav a:hover{color:var(--rust)}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;box-shadow:var(--pop)}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;box-shadow:1px 2px 0 var(--drop);background:var(--card);margin:0 6px 8px 0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 22px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-block:clamp(32px,6vw,72px)}
+.lead{font-size:17px;max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:10px;box-shadow:var(--pop);text-decoration:none;font-weight:700;background:var(--green);transition:transform .12s,box-shadow .12s}
+.btn.alt{background:var(--card)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 4px 0 var(--drop)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.pipe{padding:18px}.pipe .cap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat div{border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--mint)}
+.stat strong{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800}.stat span{font-size:13px;color:var(--muted)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.jobs{display:grid;gap:18px}
+.job{padding:20px 22px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:10px}
+.job .when{font-size:13px;color:var(--muted);white-space:nowrap}
+.job .co{font-size:14px;color:var(--rust);font-weight:700}
+.job ul{margin:0;padding-left:18px}.job li{margin:6px 0}.job li b{font-weight:700}
+.tag{font-size:12.5px;border-radius:6px;padding:1px 7px;border:1px solid var(--line);margin-right:4px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tile{padding:18px;border:1.5px solid var(--ink);border-radius:12px;box-shadow:var(--pop)}
+.tile h3{margin-bottom:10px}
+.tile p{margin:0;font-size:14.5px}
+.g{background:var(--green)}.v{background:var(--violet)}.p{background:var(--peach)}.m{background:var(--mint)}
+.pub{padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.venue{font-weight:800;border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:var(--violet);white-space:nowrap;font-size:14px}
+.pub i{display:block;margin-bottom:4px}.pub small{color:var(--muted);font-size:13px}
+footer{border-top:1.5px solid var(--line);padding-block:28px;font-size:13px;color:var(--muted)}
+.contact{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--peach)}
+.contact p{margin:6px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.contact,.pub{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.stat strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.pk{display:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>utkarsh.ujwal</b><a href="#work">Work</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a></div></nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="chip">Bangalore, India</span><span class="chip">Open to Gen AI roles</span>
+    <h1>Utkarsh Ujwal builds voice agents that answer in real time.</h1>
+    <p class="lead">Gen AI &amp; LLM agent engineer with 2+ years shipping low-latency multi-agent systems, streaming voice workflows and production RAG on GCP and AWS. Published at IJCAI 2025 and CIKM 2024.</p>
+    <div class="btns">
+      <a class="btn" href="#work">See the work</a>
+      <a class="btn alt" href="https://github.com/code-Ster-123">GitHub</a>
+      <a class="btn alt" href="https://linkedin.com/in/utkarshujwal">LinkedIn</a>
+    </div>
+  </div>
+  <div class="card pipe">
+    <div class="cap"><span>Live voice interview pipeline</span><span>LiveKit · FastAPI · Redis</span></div>
+    <div class="fig"><svg id="pipe" role="img" aria-label="Diagram: candidate audio flows through LiveKit, speech-to-text, an interview state machine and LLM, then text-to-speech back to the candidate, with Redis, Celery and Postgres beneath."></svg></div>
+    <div class="stat">
+      <div><strong>5×</strong><span>concurrent sessions</span></div>
+      <div><strong>&lt;2 s</strong><span>interview launch</span></div>
+      <div><strong>1,000+</strong><span>interviews a month</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Where I've shipped</h2>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Toolkit</h2>
+  <div class="grid" id="skillGrid"></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+  <h2>Research and education</h2>
+  <div class="jobs" id="pubs"></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="tile m"><h3>M.Sc. Data Science &amp; AI</h3><p>University of Liverpool, UK · 2022–2024<br>Distinction · Commonwealth Postgraduate Bursary &amp; Academic Excellence Award (£5,000) · Programming 93%, Applied AI 89%, MSc Project 87%</p></div>
+    <div class="tile p"><h3>B.Tech Marine Engineering</h3><p>Indian Maritime University, MERI Kolkata · 2015–2020<br>First Class with Distinction (80%) · All India Rank 63 in the IMU entrance exam</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="card contact">
+    <div><h2 style="margin:0">Let's build something that talks back.</h2>
+    <p>utkarsh.ujwal8005@gmail.com</p></div>
+    <div class="btns" style="margin:0">
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn alt" href="https://linkedin.com/in/utkarshujwal">LinkedIn</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Utkarsh Ujwal · Gen AI &amp; LLM Agentic Engineer · github.com/code-Ster-123</div></footer>
+
+<script>
+{
+const jobs=[
+ {r:"Data Science Engineer 2",c:"Techdome",w:"Mar 2026 – Nov 2026",t:["LiveKit","FastAPI","Redis","Celery","Grafana"],b:[
+  ["Real-time voice AI","Architected end-to-end automated voice interview systems on LiveKit, FastAPI and WebSockets for full-duplex conversational assessments at scale."],
+  ["Concurrency & state","Distributed concurrency guards and transcript persistence on Redis and PostgreSQL lifted capacity 5× (2 → 10 live sessions), supporting 1,000+ interviews a month."],
+  ["Cold-start","Moved heavy work onto Celery + Redis queues so interviews launch in under 2 seconds."],
+  ["Observability","Monitoring layer wired to Grafana dashboards for real-time failure tracking during live assessments."]]},
+ {r:"Gen AI Engineer",c:"Modo.ai · early-stage startup",w:"Sep 2025 – Jan 2026",t:["Google ADK","BigQuery ML","Cloud Run","Vertex AI RAG"],b:[
+  ["Agentic automation","End-to-end agent workflows for automated ML training and BI with Google ADK and FastAPI on Cloud Run."],
+  ["SQL validation loop","Schema-aware self-validation with tool calling for BigQuery ML, cutting query latency 20%."],
+  ["Production RAG","Context-aware retrieval with Vertex AI RAG Engine and FAISS, sharply reducing hallucinations on analytical queries."]]},
+ {r:"Applied AI Scientist, NLP",c:"Inspeq AI",w:"Jul 2024 – Jun 2025",t:["Guardrails","Docker","FastAPI","AWS SageMaker"],b:[
+  ["Hybrid guardrails","Shipped 5 production guardrail metrics into the Guardrail SDK via a hybrid classification pipeline, served from Docker + async FastAPI."],
+  ["Interpretability & red-teaming","Built Explainability Lite for decision rationales and ran prompt-injection red-teaming."],
+  ["As intern","LLM root-cause-analysis microservice on SageMaker with event-driven Lambda alerting."]]},
+ {r:"Data Science Intern & NLP Researcher",c:"University of Liverpool",w:"Mar 2024 – Jul 2024",t:["Mistral","LLaMA","BERT","PEFT"],b:[
+  ["Clinical NLP & legal QA","15% accuracy gain over SOTA with fine-tuned Mistral/LLaMA/BERT; curated the 18K-sample L2FQA dataset and fine-tuned 6 LLMs."]]}
+];
+const skills=[
+ ["g","Backend & distributed","Python (AsyncIO), FastAPI, SQLAlchemy, REST, WebSockets, LiveKit, Celery, Redis, Linux"],
+ ["v","GenAI & agents","Google ADK, OpenAI, multi-agent workflows, RAG, embeddings, prompt engineering & guardrails, LLM evaluation"],
+ ["p","ML & fine-tuning","PyTorch, Hugging Face Transformers, PEFT (Mistral, LLaMA, BERT), scikit-learn, BigQuery ML"],
+ ["m","Data & vectors","PostgreSQL, Supabase (RLS), Vertex AI RAG Engine, FAISS, Pinecone, ChromaDB, BigQuery"],
+ ["g","Cloud & MLOps","GCP (Cloud Run, Vertex AI), AWS (SageMaker, Lambda), Docker, CI/CD, Streamlit"]
+];
+const pubs=[
+ ["CIKM 2024","Reasoning Before Responding: Legal Long-Form QA with Interpretability","Ujwal et al., 2024 · first author"],
+ ["IJCAI 2025","Analyzing Social Media Posts for Anorexia Questionnaire Insights","Ujwal et al., 2025 · workshop poster, invited talk, CEUR proceedings"]
+];
+const $=id=>document.getElementById(id);
+$("jobs").innerHTML=jobs.map(j=>`<article class="card job"><header><div><h3>${j.r}</h3><div class="co">${j.c}</div></div><span class="when">${j.w}</span></header>
+<div style="margin-bottom:8px">${j.t.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+<ul>${j.b.map(([h,d])=>`<li><b>${h}:</b> ${d}</li>`).join('')}</ul></article>`).join('');
+$("skillGrid").innerHTML=skills.map(([c,h,d])=>`<div class="tile ${c}"><h3>${h}</h3><p>${d}</p></div>`).join('');
+$("pubs").innerHTML=pubs.map(([v,t,a])=>`<div class="card pub"><span class="venue">${v}</span><div><i>${t}</i><small>${a}</small></div></div>`).join('');
+
+$("copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText("utkarsh.ujwal8005@gmail.com");e.target.textContent="Copied"}catch{e.target.textContent="Select the address above"}});
+
+const s=$("pipe");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<460;
+ const nodes=narrow?
+  [["Candidate","mint",.5,.07],["LiveKit room","green",.5,.23],["Streaming STT","violet",.5,.39],["State machine + LLM","peach",.5,.55],["TTS","violet",.5,.71]]:
+  [["Candidate","mint",.13,.18],["LiveKit","green",.42,.18],["Streaming STT","violet",.78,.18],["State machine + LLM","peach",.62,.52],["TTS","violet",.22,.52]];
+ const bw=narrow?Math.min(220,W-40):Math.min(150,W*.27),bh=40;
+ const P=nodes.map(n=>({x:n[2]*W,y:n[3]*H}));
+ const order=[0,1,2,3,4,0];
+ let path="";for(let i=0;i<order.length-1;i++){const a=P[order[i]],b=P[order[i+1]];path+=`M${a.x},${a.y} L${b.x},${b.y} `}
+ const store=narrow?.88:.85;
+ const base=["Redis","Celery","Postgres"];
+ s.innerHTML=`<path id="route" d="${P.map((p,i)=>(i?"L":"M")+p.x+","+p.y).join(" ")} Z" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5"/>
+ ${[0,1,2].map(i=>`<circle class="pk" r="5" fill="var(--rust)" stroke="var(--ink)"><animateMotion dur="6s" begin="${-i*2}s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>`).join('')}
+ ${nodes.map((n,i)=>`<g><rect x="${P[i].x-bw/2+2}" y="${P[i].y-bh/2+3}" width="${bw}" height="${bh}" rx="9" fill="var(--drop)"/><rect x="${P[i].x-bw/2}" y="${P[i].y-bh/2}" width="${bw}" height="${bh}" rx="9" fill="var(--${n[1]})" stroke="var(--ink)" stroke-width="1.5"/><text x="${P[i].x}" y="${P[i].y+4.5}" text-anchor="middle" font-size="${narrow?13:12.5}" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono,monospace">${n[0]}</text></g>`).join('')}
+ <line x1="${W*.08}" x2="${W*.92}" y1="${H*store-28}" y2="${H*store-28}" stroke="var(--line)" stroke-width="1.5"/>
+ ${base.map((b,i)=>{const x=W*(.2+i*.3);return `<g><rect x="${x-48}" y="${H*store-14}" width="96" height="30" rx="7" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${H*store+5}" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="JetBrains Mono,monospace">${b}</text></g>`}).join('')}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
